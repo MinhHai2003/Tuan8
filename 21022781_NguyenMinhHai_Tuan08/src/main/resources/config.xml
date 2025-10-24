@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- bean definitions here -->
+
+    <!-- BAI 1 -->
+    <!-- address bean -->
+    <bean id="address" class="bai1.Address">
+        <constructor-arg value="HCM City"/>
+        <constructor-arg value="HCM"/>
+        <constructor-arg value="Viet Nam"/>
+    </bean>
+
+    <!-- employee bean -->
+    <bean id="employee" class="bai1.Employee">
+        <constructor-arg value="12" type="int"/>
+        <constructor-arg value="John"/>
+       <constructor-arg ref="address"/>
+    </bean>
+
+    <!-- BAI 2 -->
+    <!-- bean class -->
+    <bean id="hello" class="bai2.HelloAOP"/>
+    <bean id="demoBeforeAdvice" class="bai2.BeforeAdvice"/>
+    <bean id="demoAfterAdvice" class="bai2.AfterAdvice"/>
+    <bean id="demoAroundAdvice" class="bai2.AroundAdvice"/>
+    <bean id="demoThrowAdvice" class="bai2.ThrowAdvice"/>
+    <!-- proxy bean -->
+    <bean id="helloProxy" class="org.springframework.aop.framework.ProxyFactoryBean">
+        <property name="target" ref="hello"/>
+        <property name="interceptorNames">
+            <list>
+                <value>demoBeforeAdvice</value>
+                <value>demoAfterAdvice</value>
+                <value>demoAroundAdvice</value>
+                <value>demoThrowAdvice</value>
+            </list>
+        </property>
+    </bean>
+</beans>

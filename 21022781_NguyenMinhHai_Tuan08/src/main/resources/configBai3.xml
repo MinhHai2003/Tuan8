@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- bean definitions here -->
+    <!-- Inject by setter -->
+    <!-- Auto wire by no (default) -->
+    <bean id="person" class="bai3.Person">
+        <property name="name" value="se.iuh"/>
+        <property name="age" value="20"/>
+        <property name="address" ref="address"/>
+    </bean>
+    <bean id="address" class="bai1.Address">
+        <property name="city" value="Nguyen Van Linh"/>
+        <property name="state" value="7"/>
+        <property name="country" value="HCM"/>
+    </bean>
+    <!-- Auto wire by name -->
+    <bean id="person2" class="bai3.Person" autowire="byName">
+        <property name="name" value="se.iuh"/>
+        <property name="age" value="20"/>
+    </bean>
+    <!-- Auto wire by type -->
+    <bean id="person3" class="bai3.Person" autowire="byType">
+        <property name="name" value="se.iuh"/>
+        <property name="age" value="20"/>
+    </bean>
+    <!-- Auto wire by constructor -->
+    <bean id="person4" class="bai3.Person" autowire="constructor">
+        <constructor-arg value="se.iuh"/>
+        <constructor-arg value="20"/>
+        <constructor-arg ref="address"/>
+    </bean>
+
+</beans>
